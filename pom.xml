@@ -5,7 +5,7 @@
     <parent>
         <groupId>org.springframework.boot</groupId>
         <artifactId>spring-boot-starter-parent</artifactId>
-        <version>3.3.3</version>
+        <version>3.5.16</version>
         <relativePath/>
     </parent>
     <groupId>com.mastercard.developers</groupId>
@@ -30,7 +30,6 @@
         <oauth1-signer-version>1.5.0</oauth1-signer-version>
         <client-encryption-version>1.7.0</client-encryption-version>
         <junit-version>4.13.1</junit-version>
-        <junit-platform-launcher.version>1.8.2</junit-platform-launcher.version>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <sonar.coverage.exclusions>
             **/CarbonCalculatorApplication.java,
@@ -49,13 +48,6 @@
 
     <dependencyManagement>
         <dependencies>
-            <dependency>
-                <groupId>org.springframework</groupId>
-                <artifactId>spring-framework-bom</artifactId>
-                <version>6.1.12</version>
-                <type>pom</type>
-                <scope>import</scope>
-            </dependency>
             <dependency>
                 <groupId>org.jetbrains.kotlin</groupId>
                 <artifactId>kotlin-stdlib</artifactId>
@@ -85,7 +77,6 @@
         <dependency>
             <groupId>org.apache.tomcat.embed</groupId>
             <artifactId>tomcat-embed-core</artifactId>
-            <version>10.1.28</version>
         </dependency>
 
         <!-- Jackson databind start -->
@@ -216,7 +207,6 @@
 		   <dependency>
 		         <groupId>org.junit.platform</groupId>
 		         <artifactId>junit-platform-launcher</artifactId>
-		          <version>${junit-platform-launcher.version}</version>
 		          <scope>test</scope>
 		   </dependency>        
 

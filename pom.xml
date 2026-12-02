@@ -14,11 +14,10 @@
     <name>carbon-calculator</name>
     <description>Carbon Calculator Reference Application</description>
     <properties>
-        <java.version>17</java.version>
+        <java.version>25</java.version>
         <mockito.version>5.25.0</mockito.version>
         <byte-buddy.version>1.18.17</byte-buddy.version>
-        <maven.compiler.source>${java.version}</maven.compiler.source>
-        <maven.compiler.target>${java.version}</maven.compiler.target>
+        <maven.compiler.release>${java.version}</maven.compiler.release>
         <gson-fire-version>1.8.5</gson-fire-version>
         <jackson-datatype-jsr310.version>2.17.2</jackson-datatype-jsr310.version>
         <swagger-core-version>1.6.2</swagger-core-version>
@@ -315,11 +314,10 @@
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-compiler-plugin</artifactId>
-                <version>3.8.1</version>
+                <version>3.14.1</version>
                 <configuration>
+                    <release>${java.version}</release>
                     <parameters>true</parameters>
-                    <source>17</source>
-                    <target>17</target>
                 </configuration>
             </plugin>
         </plugins>

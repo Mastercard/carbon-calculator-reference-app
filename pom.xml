@@ -15,6 +15,8 @@
     <description>Carbon Calculator Reference Application</description>
     <properties>
         <java.version>17</java.version>
+        <mockito.version>5.25.0</mockito.version>
+        <byte-buddy.version>1.18.17</byte-buddy.version>
         <maven.compiler.source>${java.version}</maven.compiler.source>
         <maven.compiler.target>${java.version}</maven.compiler.target>
         <gson-fire-version>1.8.5</gson-fire-version>
@@ -276,7 +278,7 @@
             <plugin>
                 <groupId>org.jacoco</groupId>
                 <artifactId>jacoco-maven-plugin</artifactId>
-                <version>0.8.11</version>
+                <version>0.8.16</version>
                 <configuration>
                     <excludes>
                         <exclude>com.mastercard.developers.carboncalculator.CarbonCalculatorApplication</exclude>

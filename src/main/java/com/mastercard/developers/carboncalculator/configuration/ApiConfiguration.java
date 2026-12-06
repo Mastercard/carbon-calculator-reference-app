@@ -15,8 +15,12 @@
  */
 package com.mastercard.developers.carboncalculator.configuration;
 
+import org.springframework.context.annotation.Profile;
 import com.mastercard.developer.interceptors.OkHttpOAuth1Interceptor;
 import com.mastercard.developer.utils.AuthenticationUtils;
+import java.io.IOException;
+import java.security.KeyStoreException;
+import java.security.NoSuchAlgorithmException;
 import org.openapitools.client.ApiClient;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
@@ -24,11 +28,13 @@ import org.springframework.context.annotation.Configuration;
 import org.springframework.core.io.Resource;
 
 import java.security.PrivateKey;
+import java.security.UnrecoverableKeyException;
+import java.security.cert.CertificateException;
 
 /**
  * Api Client Setup
  */
-
+@Profile("!local")
 @Configuration
 public class ApiConfiguration {
 
@@ -69,7 +75,6 @@ public class ApiConfiguration {
     public ApiClient setupApiClient() {
         var apiClient = new ApiClient();
 
-
         apiClient.setBasePath(basePath);
         apiClient.setHttpClient(
                 apiClient.getHttpClient()
@@ -88,7 +93,7 @@ public class ApiConfiguration {
                     p12File.getFile().getAbsolutePath(),
                     keyAlias,
                     String.valueOf(userPasscode));
-        } catch (Exception e) {
+        } catch (IOException | KeyStoreException | NoSuchAlgorithmException | UnrecoverableKeyException | CertificateException e) {
             throw new IllegalArgumentException(e);
         }
     }

@@ -1,6 +1,5 @@
 package com.mastercard.developers.carboncalculator.controller;
 
-
 import com.mastercard.developers.carboncalculator.service.EngagementService;
 import org.openapitools.client.ApiException;
 import org.openapitools.client.model.*;
@@ -12,18 +11,14 @@ import java.math.BigDecimal;
 import static com.mastercard.developers.carboncalculator.util.EncryptionHelper.getErrorObjectResponseEntity;
 
 /**
- * This controller class exposes the following endpoints
- * 1. /surveys
- * 2. /insights
- * 3. /profiles
- * 4. /insights by id
- * 5. /benchmarks
- * 6. /personas
- * 7. /comparisons
+ * This controller class exposes the following endpoints 1. /surveys 2.
+ * /insights 3. /profiles 4. /insights by id 5. /benchmarks 6. /personas 7.
+ * /comparisons
  * <p>
- * Issuer can consume these endpoints directly through their web or mobile application or add their implementation on top of this.
+ * Issuer can consume these endpoints directly through their web or mobile
+ * application or add their implementation on top of this.
  */
-
+@org.springframework.context.annotation.Profile("!local")
 @RestController
 @RequestMapping("/demo")
 public class DoconomyEngagementController {
@@ -91,6 +86,7 @@ public class DoconomyEngagementController {
         return ResponseEntity.ok(benchmark);
 
     }
+
     @GetMapping("/personas")
     public ResponseEntity<Object> getPersonas(@RequestParam(value = "branding", required = false) String branding, @RequestParam(value = "language", required = false) String language) {
         Personas personas = null;
@@ -102,6 +98,7 @@ public class DoconomyEngagementController {
         return ResponseEntity.ok(personas);
 
     }
+
     @GetMapping("/comparisons")
     public ResponseEntity<Object> getComparisons(@RequestParam(value = "branding", required = false) String branding, @RequestParam(value = "language", required = false) String language, @RequestParam(value = "main_category", required = false) String mainCategory, @RequestParam(value = "spending_area_id", required = false) String spendingAreaId, @RequestParam(value = "tonne", required = false) BigDecimal tonne) {
         Comparison comparison = null;
@@ -113,6 +110,5 @@ public class DoconomyEngagementController {
         return ResponseEntity.ok(comparison);
 
     }
-
 
 }

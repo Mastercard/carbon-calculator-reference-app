@@ -25,7 +25,6 @@ public class ReceiveTransactionNotificationService {
 
     private static final Logger LOGGER = LoggerFactory.getLogger(ReceiveTransactionNotificationService.class);
 
-
     public String notifyTransactionFootprint(NotifyTransactionFootprint mcNotifyTransactionFootprint) {
         LOGGER.info("{}", mcNotifyTransactionFootprint);
 

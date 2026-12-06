@@ -1,6 +1,5 @@
 package com.mastercard.developers.carboncalculator;
 
-
 import com.mastercard.developers.carboncalculator.service.EngagementService;
 import com.mastercard.developers.carboncalculator.service.MockData;
 import org.junit.jupiter.api.Assertions;
@@ -19,6 +18,7 @@ import static org.junit.jupiter.api.Assertions.assertNotNull;
 
 @SpringBootTest
 class EngagementServiceSIT {
+
     private static final Logger LOGGER = LoggerFactory.getLogger(EngagementServiceSIT.class);
     @Autowired
     private EngagementService engagementService;
@@ -80,14 +80,13 @@ class EngagementServiceSIT {
 
     }
 
-
     @Test
     @DisplayName("Get Insights by id")
     void getInsightsByIdTest() {
 
         try {
 
-            var insightsResponseById = engagementService.getInsightsById("T101","","en");
+            var insightsResponseById = engagementService.getInsightsById("T101", "", "en");
 
             assertNotNull(insightsResponseById);
 
@@ -111,6 +110,7 @@ class EngagementServiceSIT {
         }
 
     }
+
     @Test
     @DisplayName("Get Personas")
     void getPersonasTest() {
@@ -136,6 +136,5 @@ class EngagementServiceSIT {
             Assertions.fail(e.getMessage());
         }
     }
-
 
 }

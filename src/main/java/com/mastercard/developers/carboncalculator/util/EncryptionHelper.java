@@ -15,6 +15,7 @@
  */
 package com.mastercard.developers.carboncalculator.util;
 
+import com.mastercard.developer.encryption.EncryptionException;
 import com.mastercard.developer.encryption.FieldLevelEncryptionConfig;
 import com.mastercard.developer.encryption.FieldLevelEncryptionConfigBuilder;
 import com.mastercard.developer.utils.EncryptionUtils;
@@ -27,6 +28,8 @@ import org.springframework.http.ResponseEntity;
 import java.security.cert.X509Certificate;
 
 import static com.mastercard.developers.carboncalculator.util.JSON.deserializeErrors;
+import java.io.IOException;
+import java.security.cert.CertificateException;
 
 public class EncryptionHelper {
 
@@ -35,12 +38,14 @@ public class EncryptionHelper {
     }
 
     /**
-     * This method is use setup the encryption config to perform encryption on real data.
-     * * (See Mastercard Encryption Library <a href>https://github.com/Mastercard/client-encryption-java</a>)
-     * *
+     * This method is use setup the encryption config to perform encryption on
+     * real data. * (See Mastercard Encryption Library
+     * <a href>https://github.com/Mastercard/client-encryption-java</a>) *
      *
      * @param encryptionKeyFile Resource clientPem file.
      * @return FieldLevelEncryptionConfig
+     * @throws
+     * com.mastercard.developers.carboncalculator.exception.ServiceException
      */
     public static FieldLevelEncryptionConfig encryptionConfig(Resource encryptionKeyFile)
             throws ServiceException {
@@ -48,7 +53,6 @@ public class EncryptionHelper {
 
             X509Certificate cert = (X509Certificate) EncryptionUtils.loadEncryptionCertificate(
                     encryptionKeyFile.getFile().getAbsolutePath());
-
 
             return FieldLevelEncryptionConfigBuilder
                     .aFieldLevelEncryptionConfig()
@@ -62,7 +66,7 @@ public class EncryptionHelper {
                     .withIvFieldName("iv")
                     .withFieldValueEncoding(FieldLevelEncryptionConfig.FieldValueEncoding.HEX)
                     .build();
-        } catch (Exception e) {
+        } catch (EncryptionException | IOException | CertificateException e) {
             throw new ServiceException(e);
         }
     }

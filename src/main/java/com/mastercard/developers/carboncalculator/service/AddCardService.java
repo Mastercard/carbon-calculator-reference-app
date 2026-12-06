@@ -15,7 +15,7 @@
  */
 package com.mastercard.developers.carboncalculator.service;
 
-
+import org.springframework.context.annotation.Profile;
 import java.util.List;
 
 import org.openapitools.client.ApiClient;
@@ -26,6 +26,7 @@ import org.openapitools.client.model.PaymentCard;
 import org.openapitools.client.model.PaymentCards;
 import org.openapitools.client.model.PaymentCardEnrolment;
 import org.openapitools.client.model.PaymentCardReference;
+
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -39,15 +40,16 @@ import com.mastercard.developers.carboncalculator.util.EncryptionHelper;
 
 import okhttp3.OkHttpClient;
 
+@Profile("!local")
 @Service
 public class AddCardService {
 
     private static final Logger LOGGER = LoggerFactory.getLogger(AddCardService.class);
 
-    private PaymentCardApi paymentCardApi;
+    private final PaymentCardApi paymentCardApi;
 
-    private ServiceProviderApi serviceProviderApi;
-    
+    private final ServiceProviderApi serviceProviderApi;
+
     @Autowired
     public AddCardService(ApiConfiguration apiConfiguration) throws ServiceException {
         LOGGER.info("Initializing Add Card Service");
@@ -60,12 +62,11 @@ public class AddCardService {
         OkHttpClient client = new OkHttpClient().newBuilder().addInterceptor(
                 new OkHttpFieldLevelEncryptionInterceptor(
                         EncryptionHelper.encryptionConfig(apiConfiguration.getEncryptionKeyFile()))).addInterceptor(
-                new OkHttpOAuth1Interceptor(apiConfiguration.getConsumerKey(), apiConfiguration.getSigningKey()))
+                        new OkHttpOAuth1Interceptor(apiConfiguration.getConsumerKey(), apiConfiguration.getSigningKey()))
                 .build();
 
         return new ApiClient().setHttpClient(client).setBasePath(apiConfiguration.getBasePath());
     }
-
 
     public PaymentCardReference registerPaymentCard(PaymentCard paymentCard) throws ApiException {
 
@@ -82,8 +83,8 @@ public class AddCardService {
     }
 
     public List<PaymentCardEnrolment> registerBatchPaymentCardsServiceProvider(List<PaymentCards> paymentCards) throws ApiException {
-            LOGGER.info("Calling Service Provider Register Batch Payment Cards");
-            return serviceProviderApi.bulkRegisterPaymentCards(paymentCards);
+        LOGGER.info("Calling Service Provider Register Batch Payment Cards");
+        return serviceProviderApi.bulkRegisterPaymentCards(paymentCards);
     }
 
 }

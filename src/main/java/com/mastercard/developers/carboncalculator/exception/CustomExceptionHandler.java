@@ -29,11 +29,9 @@ public class CustomExceptionHandler extends ResponseEntityExceptionHandler {
         logger.error("Exception", ex);
 
         String error = "";
-        if(ex.getMessage().contains("JSON parse error: Cannot deserialize value of type `java.lang.Boolean`"))
-        {
-            error="heading must be a `boolean` type";
-        }
-        else {
+        if (ex.getMessage().contains("JSON parse error: Cannot deserialize value of type `java.lang.Boolean`")) {
+            error = "heading must be a `boolean` type";
+        } else {
             error = StringUtils.substringBefore(ex.getMessage(), ":");
         }
         List<String> errors = new ArrayList<>();
@@ -41,12 +39,11 @@ public class CustomExceptionHandler extends ResponseEntityExceptionHandler {
         return new ResponseEntity<>(getBadRequestError(errors), headers, HttpStatus.BAD_REQUEST);
     }
 
-        private ErrorWrapper getBadRequestError(List<String> errors) {
-           List<Error> errorList = new ArrayList<>();
+    private ErrorWrapper getBadRequestError(List<String> errors) {
+        List<Error> errorList = new ArrayList<>();
 
-        for (Iterator<String> iterator = errors.iterator(); iterator.hasNext(); ) {
+        for (Iterator<String> iterator = errors.iterator(); iterator.hasNext();) {
             String errorMsg = iterator.next();
-
 
             errorList.add(getMcErrorResponse(SOURCE, BAD_REQUEST_DESCRIPTION, false,
                     REASON_CODE_INVALID_REQUEST_PARAMETER, errorMsg));
@@ -55,9 +52,8 @@ public class CustomExceptionHandler extends ResponseEntityExceptionHandler {
         return getErrorResponse(errorList);
     }
 
-
     private Error getMcErrorResponse(String source, String description, boolean b,
-                                     String reasonCode, String details) {
+            String reasonCode, String details) {
         Error error = new Error();
         error.setSource(source);
         error.setReasonCode(reasonCode);

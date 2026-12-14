@@ -15,6 +15,7 @@
  */
 package com.mastercard.developers.carboncalculator.controller;
 
+import org.springframework.context.annotation.Profile;
 import com.mastercard.developers.carboncalculator.service.AddCardService;
 import com.mastercard.developers.carboncalculator.service.EnvironmentalImpactService;
 import com.mastercard.developers.carboncalculator.service.SupportedParametersService;
@@ -34,19 +35,16 @@ import java.util.List;
 
 import static com.mastercard.developers.carboncalculator.util.EncryptionHelper.getErrorObjectResponseEntity;
 
-
 /**
- * This controller class exposes the following endpoints
- * 1. /transaction-footprints
- * 2. /supported-currencies
- * 3. /supported-mccs
- * 4. /add-card
- * 5. /aggregate-transaction-footprints
- * 6. /historical-transaction-footprints
- * 7. /service-provider
+ * This controller class exposes the following endpoints 1.
+ * /transaction-footprints 2. /supported-currencies 3. /supported-mccs 4.
+ * /add-card 5. /aggregate-transaction-footprints 6.
+ * /historical-transaction-footprints 7. /service-provider
  * <p>
- * Issuer can consume these endpoints directly through their web or mobile application or add their implementation on top of this.
+ * Issuer can consume these endpoints directly through their web or mobile
+ * application or add their implementation on top of this.
  */
+@Profile("!local")
 @RestController
 @RequestMapping("/demo")
 public class CarbonCalculatorController {
@@ -119,7 +117,7 @@ public class CarbonCalculatorController {
 
     @PostMapping("/payment-cards/transaction-footprints/aggregates")
     public ResponseEntity<Object> getPaymentCardAggregateTransaction(@RequestHeader("x-openapi-clientid") String clientId,
-                                                                     @RequestBody AggregateSearchCriteria aggregateSearchCriteria, @RequestHeader("channel") String channel, @RequestHeader("origMcApiClientId") String origMcApiClientId) {
+            @RequestBody AggregateSearchCriteria aggregateSearchCriteria, @RequestHeader("channel") String channel, @RequestHeader("origMcApiClientId") String origMcApiClientId) {
         AggregateTransactionFootprints footprintData = null;
         try {
             footprintData = environmentalImpactService.getPaymentCardAggregateTransactions(clientId, aggregateSearchCriteria, channel, origMcApiClientId);
@@ -167,7 +165,7 @@ public class CarbonCalculatorController {
 
     @DeleteMapping("/service-providers/payment-cards/{paymentcard_id}")
     public ResponseEntity<Object> deletePaymentCard(@PathVariable("paymentcard_id") String paymentCardId,
-                                                    @RequestHeader("x-openapi-clientid") String clientId, @RequestHeader("channel") String channel, @RequestHeader("origMcApiClientId") String origMcApiClientId) {
+            @RequestHeader("x-openapi-clientid") String clientId, @RequestHeader("channel") String channel, @RequestHeader("origMcApiClientId") String origMcApiClientId) {
         try {
             paymentCardService.deletePaymentCard(paymentCardId, clientId, channel, origMcApiClientId);
         } catch (ApiException exception) {
@@ -204,7 +202,7 @@ public class CarbonCalculatorController {
     }
 
     @PostMapping("/payment-cards/{payment_card_id}/profiles")
-    public ResponseEntity<Object> addProfileToPaymentCard(@PathVariable("payment_card_id") String paymentCardId,@RequestBody CardClimateProfile cardClimateProfile) {
+    public ResponseEntity<Object> addProfileToPaymentCard(@PathVariable("payment_card_id") String paymentCardId, @RequestBody CardClimateProfile cardClimateProfile) {
 
         PaymentCardProfile paymentCardProfile = null;
         try {
@@ -215,6 +213,5 @@ public class CarbonCalculatorController {
         }
         return ResponseEntity.ok(paymentCardProfile);
     }
-
 
 }

@@ -15,6 +15,7 @@
  */
 package com.mastercard.developers.carboncalculator.service;
 
+import org.springframework.context.annotation.Profile;
 import org.openapitools.client.ApiClient;
 import org.openapitools.client.ApiException;
 import org.openapitools.client.api.EnvironmentalImpactApi;
@@ -26,6 +27,7 @@ import org.springframework.stereotype.Service;
 
 import java.util.List;
 
+@Profile("!local")
 @Service
 public class EnvironmentalImpactService {
 
@@ -51,25 +53,24 @@ public class EnvironmentalImpactService {
 
     }
 
-
     public AggregateTransactionFootprints getPaymentCardAggregateTransactions(String clientId,
-        AggregateSearchCriteria aggregateSearchCriteria, String channel, String origMcApiClientId) throws ApiException {
+            AggregateSearchCriteria aggregateSearchCriteria, String channel, String origMcApiClientId) throws ApiException {
 
         LOGGER.info("Calculating new aggregate API carbon score for paymentCardIds {}",
                 aggregateSearchCriteria.getPaymentCardIds());
 
-            AggregateTransactionFootprints aggregateTransactionFootprintList = environmentalImpactApi.getPaymentCardAggregateTransaction(clientId,
-                    aggregateSearchCriteria, channel, origMcApiClientId);
-            LOGGER.info("Returning aggregate carbon score.");
+        AggregateTransactionFootprints aggregateTransactionFootprintList = environmentalImpactApi.getPaymentCardAggregateTransaction(clientId,
+                aggregateSearchCriteria, channel, origMcApiClientId);
+        LOGGER.info("Returning aggregate carbon score.");
 
-            return aggregateTransactionFootprintList;
+        return aggregateTransactionFootprintList;
     }
 
     public PaymentCardProfile addProfileToPaymentCard(String paymentCardId, CardClimateProfile cardClimateProfile) throws ApiException {
 
         LOGGER.info("Calling add profile to payment card.");
 
-        PaymentCardProfile paymentCardProfile = environmentalImpactApi.addProfileToPaymentCard(paymentCardId,cardClimateProfile);
+        PaymentCardProfile paymentCardProfile = environmentalImpactApi.addProfileToPaymentCard(paymentCardId, cardClimateProfile);
 
         LOGGER.info("Returning profile added to payment card.");
 

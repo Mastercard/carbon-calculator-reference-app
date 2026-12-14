@@ -22,9 +22,11 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-
 /**
- * Service Providers need to implement this API  and register the URL with Mastercard to receive notification of transaction footprints for corresponding real-time auth transaction for a registered payment card. Service Providers can then notify the same to the payment card user.
+ * Service Providers need to implement this API and register the URL with
+ * Mastercard to receive notification of transaction footprints for
+ * corresponding real-time auth transaction for a registered payment card.
+ * Service Providers can then notify the same to the payment card user.
  */
 @RestController
 @RequestMapping("/demo")

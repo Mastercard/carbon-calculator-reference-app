@@ -15,6 +15,7 @@
  */
 package com.mastercard.developers.carboncalculator.service;
 
+import org.springframework.context.annotation.Profile;
 import org.openapitools.client.ApiClient;
 import org.openapitools.client.ApiException;
 import org.openapitools.client.api.ServiceProviderApi;
@@ -24,7 +25,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
 
-
+@Profile("!local")
 @Service
 public class ServiceProviderService {
 
@@ -39,16 +40,15 @@ public class ServiceProviderService {
 
     public ServiceProvider getServiceProvider() throws ApiException {
         LOGGER.info("Fetching service provider");
-            var serviceProviderInfo = serviceProviderApi.getServiceProviderById();
-            LOGGER.info("Returning service provider information");
-            return serviceProviderInfo;
+        var serviceProviderInfo = serviceProviderApi.getServiceProviderById();
+        LOGGER.info("Returning service provider information");
+        return serviceProviderInfo;
     }
-
 
     public ServiceProvider updateServiceProvider(ServiceProviderConfig serviceProviderConfig) throws ApiException {
         LOGGER.info("Updating service provider");
-            ServiceProvider serviceProvider = serviceProviderApi.updateServiceProvider( serviceProviderConfig);
-            LOGGER.info("Returning updated service provider");
-            return serviceProvider;
+        ServiceProvider serviceProvider = serviceProviderApi.updateServiceProvider(serviceProviderConfig);
+        LOGGER.info("Returning updated service provider");
+        return serviceProvider;
     }
 }

@@ -4,6 +4,7 @@ import org.openapitools.client.ApiClient;
 import org.openapitools.client.ApiException;
 import org.openapitools.client.api.EngagementServicesApi;
 import org.openapitools.client.model.*;
+
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -11,10 +12,9 @@ import org.springframework.stereotype.Service;
 
 import java.math.BigDecimal;
 
-
+@org.springframework.context.annotation.Profile("!local")
 @Service
 public class EngagementService {
-
 
     private static final Logger LOGGER = LoggerFactory.getLogger(EngagementService.class);
 
@@ -40,14 +40,12 @@ public class EngagementService {
         return profileResponse;
     }
 
-
     public InsightsData userInsights(InsightsRequestPayload insightsRequestPayload) throws ApiException {
         LOGGER.info("Updating Doconomy Engagement Insights API");
         InsightsData insightsData = engagementServicesApi.userInsights(insightsRequestPayload);
         LOGGER.info("Returning updated Doconomy Engagement Insights");
         return insightsData;
     }
-
 
     public InsightsResponseById getInsightsById(String id, String branding, String language) throws ApiException {
         LOGGER.info("Calling Doconomy Engagement Insights by Id API");
@@ -62,17 +60,15 @@ public class EngagementService {
         LOGGER.info("Returning Doconomy Engagement Benchmarks");
         return benchmark;
     }
-    public Personas getPersonas(String branding, String language) throws ApiException
-    {
+
+    public Personas getPersonas(String branding, String language) throws ApiException {
         LOGGER.info("Calling Doconomy Engagement Personas API");
         Personas personas = engagementServicesApi.getPersonas(branding, language);
         LOGGER.info("Returning Doconomy Engagement Personas");
         return personas;
     }
 
-
-    public Comparison getComparisons(String branding, String  language, String  mainCategory, String  spendingAreaId, BigDecimal tonne) throws ApiException
-    {
+    public Comparison getComparisons(String branding, String language, String mainCategory, String spendingAreaId, BigDecimal tonne) throws ApiException {
         LOGGER.info("Calling Doconomy Engagement Comparisons API");
         Comparison comparison = engagementServicesApi.getComparisons(branding, language, mainCategory, spendingAreaId, tonne);
         LOGGER.info("Returning Doconomy Engagement Comparisons");

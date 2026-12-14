@@ -15,6 +15,7 @@
  */
 package com.mastercard.developers.carboncalculator.service;
 
+import org.springframework.context.annotation.Profile;
 import org.openapitools.client.ApiClient;
 import org.openapitools.client.ApiException;
 import org.openapitools.client.api.SupportedParametersApi;
@@ -27,9 +28,10 @@ import org.springframework.stereotype.Service;
 
 import java.util.List;
 
-
+@Profile("!local")
 @Service
 public class SupportedParametersService {
+
     private static final Logger LOGGER = LoggerFactory.getLogger(SupportedParametersService.class);
 
     private final SupportedParametersApi supportedParametersApi;

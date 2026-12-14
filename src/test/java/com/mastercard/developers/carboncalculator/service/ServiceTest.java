@@ -68,7 +68,7 @@ class ServiceTest {
 
     @BeforeEach
     void setUp() throws Exception {
-        when(apiClient.buildCall(anyString(), anyString(), anyList(), anyList(), any(), anyMap(), anyMap(), anyMap(),
+        when(apiClient.buildCall(any(), anyString(), anyString(), anyList(), anyList(), any(), anyMap(), anyMap(), anyMap(),
                 any(), any())).thenReturn(mock(Call.class));
     }
 
@@ -80,7 +80,7 @@ class ServiceTest {
         List<TransactionFootprintData> transactionFootprints = environmentalImpactService.calculateFootprints(
                 transactions());
 
-        verify(apiClient, atMostOnce()).buildCall(anyString(), anyString(), anyList(), anyList(), any(), anyMap(),
+        verify(apiClient, atMostOnce()).buildCall(any(), anyString(), anyString(), anyList(), anyList(), any(), anyMap(),
                 anyMap(), anyMap(), any(), any());
         verify(apiClient, atMostOnce()).execute(any(Call.class), any(Type.class));
 
@@ -93,7 +93,7 @@ class ServiceTest {
                 new ApiResponse<>(200, new HashMap<>(), currencies()));
         List<Currency> currencies = supportedParametersService.getSupportedCurrencies();
 
-        verify(apiClient, atMostOnce()).buildCall(anyString(), anyString(), anyList(), anyList(), any(), anyMap(),
+        verify(apiClient, atMostOnce()).buildCall(any(), anyString(), anyString(), anyList(), anyList(), any(), anyMap(),
                 anyMap(), anyMap(), any(), any());
         verify(apiClient, atMostOnce()).execute(any(Call.class), any(Type.class));
 
@@ -108,7 +108,7 @@ class ServiceTest {
 
         List<MerchantCategory> merchantCategories = supportedParametersService.getSupportedMerchantCategories();
 
-        verify(apiClient, atMostOnce()).buildCall(anyString(), anyString(), anyList(), anyList(), any(), anyMap(),
+        verify(apiClient, atMostOnce()).buildCall(any(), anyString(), anyString(), anyList(), anyList(), any(), anyMap(),
                 anyMap(), anyMap(), any(), any());
         verify(apiClient, atMostOnce()).execute(any(Call.class), any(Type.class));
 
@@ -122,7 +122,7 @@ class ServiceTest {
 
         ServiceProvider serviceProvider = serviceProviderService.getServiceProvider();
 
-        verify(apiClient, atMostOnce()).buildCall(anyString(), anyString(), anyList(), anyList(), any(), anyMap(),
+        verify(apiClient, atMostOnce()).buildCall(any(), anyString(), anyString(), anyList(), anyList(), any(), anyMap(),
                 anyMap(), anyMap(), any(), any());
         verify(apiClient, atMostOnce()).execute(any(Call.class), any(Type.class));
 
@@ -138,11 +138,10 @@ class ServiceTest {
                         false,
                         "")));
 
-
         ApiException apiException = Assertions.assertThrows(ApiException.class,
                 () -> serviceProviderService.getServiceProvider());
 
-        verify(apiClient, atMostOnce()).buildCall(anyString(), anyString(), anyList(), anyList(), any(), anyMap(),
+        verify(apiClient, atMostOnce()).buildCall(any(), anyString(), anyString(), anyList(), anyList(), any(), anyMap(),
                 anyMap(), anyMap(), any(), any());
         verify(apiClient, atMostOnce()).execute(any(Call.class), any(Type.class));
 
@@ -158,11 +157,10 @@ class ServiceTest {
                         false,
                         "supportedAccountRange must match \\\"^[\\\\d\\\\,]{1,}\\\"")));
 
-
         ApiException apiException = Assertions.assertThrows(ApiException.class,
                 () -> serviceProviderService.updateServiceProvider(serviceProviderConfig));
 
-        verify(apiClient, atMostOnce()).buildCall(anyString(), anyString(), anyList(), anyList(), any(), anyMap(),
+        verify(apiClient, atMostOnce()).buildCall(any(), anyString(), anyString(), anyList(), anyList(), any(), anyMap(),
                 anyMap(), anyMap(), any(), any());
         verify(apiClient, atMostOnce()).execute(any(Call.class), any(Type.class));
 
@@ -179,7 +177,7 @@ class ServiceTest {
 
         ServiceProvider serviceProvider = serviceProviderService.updateServiceProvider(serviceProviderConfig1);
 
-        verify(apiClient, atMostOnce()).buildCall(anyString(), anyString(), anyList(), anyList(), any(), anyMap(),
+        verify(apiClient, atMostOnce()).buildCall(any(), anyString(), anyString(), anyList(), anyList(), any(), anyMap(),
                 anyMap(), anyMap(), any(), any());
         verify(apiClient, atMostOnce()).execute(any(Call.class), any(Type.class));
 
@@ -195,7 +193,7 @@ class ServiceTest {
         HistoricalTransactionFootprints historicalTransactionFootprints = paymentCardService.getPaymentCardTransactionHistory(
                 "testPaymentCardId", "2020-09-19", "2020-10-01", 0, 50);
 
-        verify(apiClient, atMostOnce()).buildCall(anyString(), anyString(), anyList(), anyList(), any(), anyMap(),
+        verify(apiClient, atMostOnce()).buildCall(any(), anyString(), anyString(), anyList(), anyList(), any(), anyMap(),
                 anyMap(), anyMap(), any(), any());
         verify(apiClient, atMostOnce()).execute(any(Call.class), any(Type.class));
 
@@ -207,12 +205,12 @@ class ServiceTest {
         when(apiClient.execute(any(Call.class), any(Type.class))).thenReturn(
                 new ApiResponse<>(201, new HashMap<>(), MockData.aggregateTransactionFootprint()));
 
-        AggregateSearchCriteria aggregateSearchCriteria= new AggregateSearchCriteria();
+        AggregateSearchCriteria aggregateSearchCriteria = new AggregateSearchCriteria();
         aggregateSearchCriteria.setPaymentCardIds(Arrays.asList("testPaymentCardId"));
 
         AggregateTransactionFootprints aggregateTransactionFootprints = environmentalImpactService.getPaymentCardAggregateTransactions(CLIENTID, aggregateSearchCriteria, CHANNEL, ORIG_CLIENTID);
 
-        verify(apiClient, atMostOnce()).buildCall(anyString(), anyString(), anyList(), anyList(), any(), anyMap(),
+        verify(apiClient, atMostOnce()).buildCall(any(), anyString(), anyString(), anyList(), anyList(), any(), anyMap(),
                 anyMap(), anyMap(), any(), any());
         verify(apiClient, atMostOnce()).execute(any(Call.class), any(Type.class));
 
@@ -228,13 +226,13 @@ class ServiceTest {
                         false,
                         "")));
 
-        AggregateSearchCriteria aggregateSearchCriteria= new AggregateSearchCriteria();
+        AggregateSearchCriteria aggregateSearchCriteria = new AggregateSearchCriteria();
         aggregateSearchCriteria.setPaymentCardIds(Arrays.asList("testPaymentCardId"));
 
         ApiException apiException = Assertions.assertThrows(ApiException.class,
                 () -> environmentalImpactService.getPaymentCardAggregateTransactions(CLIENTID, aggregateSearchCriteria, CHANNEL, ORIG_CLIENTID));
 
-        verify(apiClient, atMostOnce()).buildCall(anyString(), anyString(), anyList(), anyList(), any(), anyMap(),
+        verify(apiClient, atMostOnce()).buildCall(any(), anyString(), anyString(), anyList(), anyList(), any(), anyMap(),
                 anyMap(), anyMap(), any(), any());
         verify(apiClient, atMostOnce()).execute(any(Call.class), any(Type.class));
 
@@ -254,7 +252,7 @@ class ServiceTest {
                 () -> environmentalImpactService.calculateFootprints(
                         invalidTransactionRequest()));
 
-        verify(apiClient, atMostOnce()).buildCall(anyString(), anyString(), anyList(), anyList(), any(), anyMap(),
+        verify(apiClient, atMostOnce()).buildCall(any(), anyString(), anyString(), anyList(), anyList(), any(), anyMap(),
                 anyMap(), anyMap(), any(), any());
         verify(apiClient, atMostOnce()).execute(any(Call.class), any(Type.class));
 
@@ -273,7 +271,7 @@ class ServiceTest {
         ApiException apiException = Assertions.assertThrows(ApiException.class,
                 () -> supportedParametersService.getSupportedCurrencies());
 
-        verify(apiClient, atMostOnce()).buildCall(anyString(), anyString(), anyList(), anyList(), any(), anyMap(),
+        verify(apiClient, atMostOnce()).buildCall(any(), anyString(), anyString(), anyList(), anyList(), any(), anyMap(),
                 anyMap(), anyMap(), any(), any());
         verify(apiClient, atMostOnce()).execute(any(Call.class), any(Type.class));
 
@@ -292,7 +290,7 @@ class ServiceTest {
         ApiException apiException = Assertions.assertThrows(ApiException.class,
                 () -> supportedParametersService.getSupportedMerchantCategories());
 
-        verify(apiClient, atMostOnce()).buildCall(anyString(), anyString(), anyList(), anyList(), any(), anyMap(),
+        verify(apiClient, atMostOnce()).buildCall(any(), anyString(), anyString(), anyList(), anyList(), any(), anyMap(),
                 anyMap(), anyMap(), any(), any());
         verify(apiClient, atMostOnce()).execute(any(Call.class), any(Type.class));
 
@@ -302,12 +300,12 @@ class ServiceTest {
     @Test
     void oldDeleteCards() throws Exception {
         when(apiClient.execute(any(Call.class))).thenReturn(
-                new ApiResponse<>(201, new HashMap<>(),"SUCCESS"));
+                new ApiResponse<>(201, new HashMap<>(), "SUCCESS"));
         final List<String> cardIds = of("9d84e28e-2f5e-4843-87dc-ee0cdf2381d9");
 
         paymentCardService.deletePaymentCards(cardIds);
 
-        verify(apiClient, atMostOnce()).buildCall(anyString(), anyString(), anyList(), anyList(), any(), anyMap(),
+        verify(apiClient, atMostOnce()).buildCall(any(), anyString(), anyString(), anyList(), anyList(), any(), anyMap(),
                 anyMap(), anyMap(), any(), any());
         verify(apiClient, atMostOnce()).execute(any(Call.class), any(Type.class));
 
@@ -317,11 +315,11 @@ class ServiceTest {
     void deleteCards() throws Exception {
         when(apiClient.escapeString(anyString())).thenReturn("randomString");
         when(apiClient.execute(any(Call.class))).thenReturn(
-                new ApiResponse<>(201, new HashMap<>(),"SUCCESS"));
+                new ApiResponse<>(201, new HashMap<>(), "SUCCESS"));
 
         paymentCardService.deletePaymentCard("9d84e28e-2f5e-4843-87dc-ee0cdf2381d9", CLIENTID, CHANNEL, ORIG_CLIENTID);
 
-        verify(apiClient, atMostOnce()).buildCall(anyString(), anyString(), anyList(), anyList(), any(), anyMap(),
+        verify(apiClient, atMostOnce()).buildCall(any(), anyString(), anyString(), anyList(), anyList(), any(), anyMap(),
                 anyMap(), anyMap(), any(), any());
         verify(apiClient, atMostOnce()).execute(any(Call.class), any(Type.class));
 
@@ -341,7 +339,7 @@ class ServiceTest {
         Assertions.assertThrows(ApiException.class,
                 () -> paymentCardService.deletePaymentCard("9d84e28e-2f5e-4843-87dc-ee0cdf2381d9", CLIENTID, CHANNEL, ORIG_CLIENTID));
 
-        verify(apiClient, atMostOnce()).buildCall(anyString(), anyString(), anyList(), anyList(), any(), anyMap(),
+        verify(apiClient, atMostOnce()).buildCall(any(), anyString(), anyString(), anyList(), anyList(), any(), anyMap(),
                 anyMap(), anyMap(), any(), any());
         verify(apiClient, atMostOnce()).execute(any(Call.class), any(Type.class));
     }
@@ -357,10 +355,10 @@ class ServiceTest {
         when(apiClient.escapeString(anyString())).thenReturn("randomString");
 
         ApiException apiException = Assertions.assertThrows(ApiException.class,
-                () -> paymentCardService.getPaymentCardTransactionHistory(paymentCardReference().getPaymentCardId(), "2015-04-29","2013-06-30",0,
+                () -> paymentCardService.getPaymentCardTransactionHistory(paymentCardReference().getPaymentCardId(), "2015-04-29", "2013-06-30", 0,
                         1));
 
-        verify(apiClient, atMostOnce()).buildCall(anyString(), anyString(), anyList(), anyList(), any(), anyMap(),
+        verify(apiClient, atMostOnce()).buildCall(any(), anyString(), anyString(), anyList(), anyList(), any(), anyMap(),
                 anyMap(), anyMap(), any(), any());
         verify(apiClient, atMostOnce()).execute(any(Call.class), any(Type.class));
 
@@ -373,12 +371,13 @@ class ServiceTest {
                 new ApiResponse<>(200, new HashMap<>(), surveys()));
         Surveys surveys = engagementService.getSurvey();
 
-        verify(apiClient, atMostOnce()).buildCall(anyString(), anyString(), anyList(), anyList(), any(), anyMap(),
+        verify(apiClient, atMostOnce()).buildCall(any(), anyString(), anyString(), anyList(), anyList(), any(), anyMap(),
                 anyMap(), anyMap(), any(), any());
         verify(apiClient, atMostOnce()).execute(any(Call.class), any(Type.class));
 
         assertNotNull(surveys);
     }
+
     @Test
     void getSurveysErrorScenario() throws Exception {
         when(apiClient.execute(any(Call.class), any(Type.class))).thenThrow(new ApiException(404, new HashMap<>(),
@@ -391,12 +390,13 @@ class ServiceTest {
         ApiException apiException = Assertions.assertThrows(ApiException.class,
                 () -> engagementService.getSurvey());
 
-        verify(apiClient, atMostOnce()).buildCall(anyString(), anyString(), anyList(), anyList(), any(), anyMap(),
+        verify(apiClient, atMostOnce()).buildCall(any(), anyString(), anyString(), anyList(), anyList(), any(), anyMap(),
                 anyMap(), anyMap(), any(), any());
         verify(apiClient, atMostOnce()).execute(any(Call.class), any(Type.class));
 
         Assertions.assertNotNull(apiException.getResponseBody());
     }
+
     @Test
     void userProfile() throws Exception {
         when(apiClient.execute(any(Call.class), any(Type.class))).thenReturn(
@@ -408,12 +408,13 @@ class ServiceTest {
 
         Profile profile = engagementService.userProfile(profiles);
 
-        verify(apiClient, atMostOnce()).buildCall(anyString(), anyString(), anyList(), anyList(), any(), anyMap(),
+        verify(apiClient, atMostOnce()).buildCall(any(), anyString(), anyString(), anyList(), anyList(), any(), anyMap(),
                 anyMap(), anyMap(), any(), any());
         verify(apiClient, atMostOnce()).execute(any(Call.class), any(Type.class));
 
         assertNotNull(profile);
     }
+
     @Test
     void userProfileErrorScenario() throws Exception {
         when(apiClient.execute(any(Call.class), any(Type.class))).thenThrow(new ApiException(404, new HashMap<>(),
@@ -423,11 +424,10 @@ class ServiceTest {
                         false,
                         "")));
 
-
         ApiException apiException = Assertions.assertThrows(ApiException.class,
                 () -> engagementService.userProfile(profiles));
 
-        verify(apiClient, atMostOnce()).buildCall(anyString(), anyString(), anyList(), anyList(), any(), anyMap(),
+        verify(apiClient, atMostOnce()).buildCall(any(), anyString(), anyString(), anyList(), anyList(), any(), anyMap(),
                 anyMap(), anyMap(), any(), any());
         verify(apiClient, atMostOnce()).execute(any(Call.class), any(Type.class));
 
@@ -438,22 +438,22 @@ class ServiceTest {
     void userInsights() throws Exception {
         when(apiClient.execute(any(Call.class), any(Type.class))).thenReturn(
                 new ApiResponse<>(200, new HashMap<>(), MockData.getMockInsightsResponse()));
-        InsightsRequestPayload insightsRequestPayload = new InsightsRequestPayload();
-        insightsRequestPayload.setDocc("");
-        insightsRequestPayload.setMain("shopping");
-        insightsRequestPayload.setMainCategory("shopping");
-        insightsRequestPayload.setSubCategory("clothes");
-        insightsRequestPayload.setSpendingAreaId("10");
+        InsightsRequestPayload userinsightsRequestPayload = new InsightsRequestPayload();
+        userinsightsRequestPayload.setDocc("");
+        userinsightsRequestPayload.setMain("shopping");
+        userinsightsRequestPayload.setMainCategory("shopping");
+        userinsightsRequestPayload.setSubCategory("clothes");
+        userinsightsRequestPayload.setSpendingAreaId("10");
 
+        InsightsData insightsData = engagementService.userInsights(userinsightsRequestPayload);
 
-        InsightsData insightsData = engagementService.userInsights(insightsRequestPayload);
-
-        verify(apiClient, atMostOnce()).buildCall(anyString(), anyString(), anyList(), anyList(), any(), anyMap(),
+        verify(apiClient, atMostOnce()).buildCall(any(), anyString(), anyString(), anyList(), anyList(), any(), anyMap(),
                 anyMap(), anyMap(), any(), any());
         verify(apiClient, atMostOnce()).execute(any(Call.class), any(Type.class));
 
         assertNotNull(insightsData);
     }
+
     @Test
     void userInsightsErrorScenario() throws Exception {
         when(apiClient.execute(any(Call.class), any(Type.class))).thenThrow(new ApiException(404, new HashMap<>(),
@@ -463,11 +463,10 @@ class ServiceTest {
                         false,
                         "")));
 
-
         ApiException apiException = Assertions.assertThrows(ApiException.class,
                 () -> engagementService.userInsights(insightsRequestPayload));
 
-        verify(apiClient, atMostOnce()).buildCall(anyString(), anyString(), anyList(), anyList(), any(), anyMap(),
+        verify(apiClient, atMostOnce()).buildCall(any(), anyString(), anyString(), anyList(), anyList(), any(), anyMap(),
                 anyMap(), anyMap(), any(), any());
         verify(apiClient, atMostOnce()).execute(any(Call.class), any(Type.class));
 
@@ -479,10 +478,9 @@ class ServiceTest {
         when(apiClient.execute(any(Call.class), any(Type.class))).thenReturn(
                 new ApiResponse<>(200, new HashMap<>(), new Benchmark()));
 
-
         Benchmark benchmark = engagementService.getBenchmarksForCountry("USA", "2023");
 
-        verify(apiClient, atMostOnce()).buildCall(anyString(), anyString(), anyList(), anyList(), any(), anyMap(),
+        verify(apiClient, atMostOnce()).buildCall(any(), anyString(), anyString(), anyList(), anyList(), any(), anyMap(),
                 anyMap(), anyMap(), any(), any());
         verify(apiClient, atMostOnce()).execute(any(Call.class), any(Type.class));
 
@@ -498,31 +496,31 @@ class ServiceTest {
                         false,
                         "")));
 
-
         ApiException apiException = Assertions.assertThrows(ApiException.class,
                 () -> engagementService.getBenchmarksForCountry("ABCD", "2020"));
 
-        verify(apiClient, atMostOnce()).buildCall(anyString(), anyString(), anyList(), anyList(), any(), anyMap(),
+        verify(apiClient, atMostOnce()).buildCall(any(), anyString(), anyString(), anyList(), anyList(), any(), anyMap(),
                 anyMap(), anyMap(), any(), any());
         verify(apiClient, atMostOnce()).execute(any(Call.class), any(Type.class));
 
         Assertions.assertNotNull(apiException.getResponseBody());
     }
+
     @Test
     void insightsByIdSuccess() throws Exception {
         when(apiClient.escapeString(anyString())).thenReturn("randomString");
         when(apiClient.execute(any(Call.class), any(Type.class))).thenReturn(
                 new ApiResponse<>(200, new HashMap<>(), MockData.getMockInsightsByIdResponse()));
 
+        InsightsResponseById insightsResponseById = engagementService.getInsightsById("T101", "branding", "en");
 
-        InsightsResponseById insightsResponseById   = engagementService.getInsightsById("T101", "branding","en");
-
-        verify(apiClient, atMostOnce()).buildCall(anyString(), anyString(), anyList(), anyList(), any(), anyMap(),
+        verify(apiClient, atMostOnce()).buildCall(any(), anyString(), anyString(), anyList(), anyList(), any(), anyMap(),
                 anyMap(), anyMap(), any(), any());
         verify(apiClient, atMostOnce()).execute(any(Call.class), any(Type.class));
 
         assertNotNull(insightsResponseById);
     }
+
     @Test
     void insightsByIdErrorScenario() throws Exception {
         when(apiClient.escapeString(anyString())).thenReturn("randomString");
@@ -534,14 +532,15 @@ class ServiceTest {
                         "")));
 
         ApiException apiException = Assertions.assertThrows(ApiException.class,
-                () -> engagementService.getInsightsById("T101", "",""));
+                () -> engagementService.getInsightsById("T101", "", ""));
 
-        verify(apiClient, atMostOnce()).buildCall(anyString(), anyString(), anyList(), anyList(), any(), anyMap(),
+        verify(apiClient, atMostOnce()).buildCall(any(), anyString(), anyString(), anyList(), anyList(), any(), anyMap(),
                 anyMap(), anyMap(), any(), any());
         verify(apiClient, atMostOnce()).execute(any(Call.class), any(Type.class));
 
         Assertions.assertNotNull(apiException.getResponseBody());
     }
+
     @Test
     void getPersonas_Success() throws Exception {
         when(apiClient.execute(any(Call.class), any(Type.class))).thenReturn(
@@ -549,12 +548,13 @@ class ServiceTest {
 
         Personas personas = engagementService.getPersonas("branding", "en");
 
-        verify(apiClient, atMostOnce()).buildCall(anyString(), anyString(), anyList(), anyList(), any(), anyMap(),
+        verify(apiClient, atMostOnce()).buildCall(any(), anyString(), anyString(), anyList(), anyList(), any(), anyMap(),
                 anyMap(), anyMap(), any(), any());
         verify(apiClient, atMostOnce()).execute(any(Call.class), any(Type.class));
 
         assertNotNull(personas);
     }
+
     @Test
     void getPersonas_ErrorScenario() throws Exception {
         when(apiClient.execute(any(Call.class), any(Type.class))).thenThrow(new ApiException(404, new HashMap<>(),
@@ -567,24 +567,26 @@ class ServiceTest {
         ApiException apiException = Assertions.assertThrows(ApiException.class,
                 () -> engagementService.getPersonas("branding", "en"));
 
-        verify(apiClient, atMostOnce()).buildCall(anyString(), anyString(), anyList(), anyList(), any(), anyMap(),
+        verify(apiClient, atMostOnce()).buildCall(any(), anyString(), anyString(), anyList(), anyList(), any(), anyMap(),
                 anyMap(), anyMap(), any(), any());
         verify(apiClient, atMostOnce()).execute(any(Call.class), any(Type.class));
 
         Assertions.assertNotNull(apiException.getResponseBody());
     }
+
     @Test
     void getComparisons_Success() throws Exception {
         when(apiClient.execute(any(Call.class), any(Type.class))).thenReturn(
                 new ApiResponse<>(200, new HashMap<>(), new Comparison()));
 
         Comparison comparison = engagementService.getComparisons("branding", "en", "category1", "spend1", BigDecimal.valueOf(1));
-        verify(apiClient, atMostOnce()).buildCall(anyString(), anyString(), anyList(), anyList(), any(), anyMap(),
+        verify(apiClient, atMostOnce()).buildCall(any(), anyString(), anyString(), anyList(), anyList(), any(), anyMap(),
                 anyMap(), anyMap(), any(), any());
         verify(apiClient, atMostOnce()).execute(any(Call.class), any(Type.class));
 
         assertNotNull(comparison);
     }
+
     @Test
     void getComparisons_ErrorScenario() throws Exception {
         when(apiClient.execute(any(Call.class), any(Type.class))).thenThrow(new ApiException(404, new HashMap<>(),
@@ -596,7 +598,7 @@ class ServiceTest {
 
         ApiException apiException = Assertions.assertThrows(ApiException.class,
                 () -> engagementService.getComparisons("branding", "en", "category1", "spend1", BigDecimal.valueOf(1)));
-        verify(apiClient, atMostOnce()).buildCall(anyString(), anyString(), anyList(), anyList(), any(), anyMap(),
+        verify(apiClient, atMostOnce()).buildCall(any(), anyString(), anyString(), anyList(), anyList(), any(), anyMap(),
                 anyMap(), anyMap(), any(), any());
         verify(apiClient, atMostOnce()).execute(any(Call.class), any(Type.class));
 
@@ -611,7 +613,7 @@ class ServiceTest {
                 new ApiResponse<>(200, new HashMap<>(), new PaymentCardProfile()));
 
         PaymentCardProfile paymentCardProfile = environmentalImpactService.addProfileToPaymentCard("8cd77c74-ca32-42f9-83fc-85ca2dfabe96", MockData.getMockPaymentCardProfilesRequest());
-        verify(apiClient, atMostOnce()).buildCall(anyString(), anyString(), anyList(), anyList(), any(), anyMap(),
+        verify(apiClient, atMostOnce()).buildCall(any(), anyString(), anyString(), anyList(), anyList(), any(), anyMap(),
                 anyMap(), anyMap(), any(), any());
         verify(apiClient, atMostOnce()).execute(any(Call.class), any(Type.class));
 
@@ -633,7 +635,7 @@ class ServiceTest {
         ApiException apiException = Assertions.assertThrows(ApiException.class,
                 () -> environmentalImpactService.addProfileToPaymentCard("73c0711e-1851-4771-950a-055dded7f162", getMockPaymentCardProfilesRequest()));
 
-        verify(apiClient, atMostOnce()).buildCall(anyString(), anyString(), anyList(), anyList(), any(), anyMap(),
+        verify(apiClient, atMostOnce()).buildCall(any(), anyString(), anyString(), anyList(), anyList(), any(), anyMap(),
                 anyMap(), anyMap(), any(), any());
         verify(apiClient, atMostOnce()).execute(any(Call.class), any(Type.class));
 
